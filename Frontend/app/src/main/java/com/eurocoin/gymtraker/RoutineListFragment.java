@@ -40,7 +40,7 @@ public class RoutineListFragment extends Fragment {
         Button buttonBack = view.findViewById(R.id.buttonBack);
 
         buttonBack.setOnClickListener(v ->
-                ((GymTracker) requireActivity()).showHome());
+                ((GymTracker) requireActivity()).goBack());
 
         loadRoutines();
     }
@@ -88,7 +88,6 @@ public class RoutineListFragment extends Fragment {
         params.bottomMargin = 16;
         card.setLayoutParams(params);
 
-        // Fila superior: Nombre + Icono Editar
         LinearLayout headerRow = new LinearLayout(requireContext());
         headerRow.setOrientation(LinearLayout.HORIZONTAL);
         headerRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -109,9 +108,14 @@ public class RoutineListFragment extends Fragment {
                 ((GymTracker) requireActivity()).showEditRoutine(routine));
         headerRow.addView(editButton);
 
+        ImageButton deleteButton = new ImageButton(requireContext());
+        deleteButton.setImageResource(android.R.drawable.ic_menu_close_clear_cancel);
+        deleteButton.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        deleteButton.setOnClickListener(v -> confirmDeleteRoutine(routine));
+        headerRow.addView(deleteButton);
+
         card.addView(headerRow);
 
-        // Lista de ejercicios
         if (routine.getExercises() != null) {
             for (RoutineExerciseDto ex : routine.getExercises()) {
                 TextView line = new TextView(requireContext());
@@ -120,13 +124,42 @@ public class RoutineListFragment extends Fragment {
             }
         }
 
-        // Botón de hacer rutina
         Button doButton = new Button(requireContext());
         doButton.setText(R.string.button_do_routine);
         doButton.setOnClickListener(v ->
                 ((GymTracker) requireActivity()).showDoRoutine(routine));
         card.addView(doButton);
 
+        Button progressButton = new Button(requireContext());
+        progressButton.setText("Ver progreso");
+        progressButton.setOnClickListener(v ->
+                ((GymTracker) requireActivity()).showProgress(routine.getId(), routine.getName()));
+        card.addView(progressButton);
+
         return card;
+    }
+
+    private void confirmDeleteRoutine(RoutineDto routine) {
+        new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                .setTitle("Eliminar rutina")
+                .setMessage("¿Estás seguro de que quieres eliminar la rutina '" + routine.getName() + "'?")
+                .setNegativeButton("No", null)
+                .setPositiveButton("Sí", (dialog, which) -> {
+                    routineRepository.deleteRoutine(routine.getId(), new RoutineRepository.SimpleCallback() {
+                        @Override
+                        public void onSuccess() {
+                            if (!isAdded()) return;
+                            Toast.makeText(requireContext(), "Rutina eliminada", Toast.LENGTH_SHORT).show();
+                            loadRoutines();
+                        }
+
+                        @Override
+                        public void onError() {
+                            if (!isAdded()) return;
+                            Toast.makeText(requireContext(), "Error al eliminar la rutina", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                })
+                .show();
     }
 }

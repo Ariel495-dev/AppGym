@@ -100,13 +100,14 @@ public class DoRoutineFragment extends Fragment {
         buttonAddSet.setOnClickListener(v -> showExerciseChooser());
         buttonSave.setOnClickListener(v -> attemptSave());
         buttonHistory.setOnClickListener(v -> showCurrentRoutineHistory());
+
+        // CAMBIO: Ahora usa goBack()
         buttonBack.setOnClickListener(v ->
-                ((GymTracker) requireActivity()).showRoutineList());
+                ((GymTracker) requireActivity()).goBack());
 
         updateSetsLabel();
     }
 
-    // --- NUEVO MÉTODO PARA VER EL HISTORIAL ACTUAL ---
     private void showCurrentRoutineHistory() {
         if (sets.isEmpty()) {
             Toast.makeText(requireContext(), "Aún no has añadido ninguna serie a esta rutina", Toast.LENGTH_SHORT).show();
@@ -116,10 +117,8 @@ public class DoRoutineFragment extends Fragment {
         StringBuilder sb = new StringBuilder();
         sb.append("Fecha: ").append(selectedDate).append("\n\n");
 
-        // Agrupar las series que se han añadido en esta sesión
         Map<String, List<CreateSessionRequest.SetItem>> setsByExercise = new HashMap<>();
         for (CreateSessionRequest.SetItem item : sets) {
-            // Buscar el nombre del ejercicio a partir del ID
             String exName = "Ejercicio desconocido";
             for (int i = 0; i < exerciseIds.length; i++) {
                 if (exerciseIds[i] == item.getExerciseId()) {
@@ -133,7 +132,6 @@ public class DoRoutineFragment extends Fragment {
             setsByExercise.get(exName).add(item);
         }
 
-        // Construir el texto
         for (Map.Entry<String, List<CreateSessionRequest.SetItem>> entry : setsByExercise.entrySet()) {
             sb.append("🏋️ ").append(entry.getKey()).append(":\n");
             for (CreateSessionRequest.SetItem item : entry.getValue()) {
@@ -224,7 +222,8 @@ public class DoRoutineFragment extends Fragment {
                         saving = false;
                         if (!isAdded()) return;
                         Toast.makeText(requireContext(), R.string.session_saved, Toast.LENGTH_SHORT).show();
-                        ((GymTracker) requireActivity()).showRoutineList();
+                        // CAMBIO: Vuelve a la pantalla anterior
+                        ((GymTracker) requireActivity()).goBack();
                     }
 
                     @Override

@@ -1,4 +1,5 @@
 from django.contrib.auth import authenticate
+from django.db.models import Avg
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -183,3 +184,44 @@ class RoutineHistoryView(APIView):
 
         serializer = WorkoutSetHistorySerializer(sets, many=True)
         return Response(serializer.data)
+
+
+class RoutineProgressView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, routine_id):
+        if not Routine.objects.filter(id=routine_id, user=request.user).exists():
+            return Response({'error': 'Rutina no encontrada'}, status=status.HTTP_404_NOT_FOUND)
+
+        sets = WorkoutSet.objects.filter(
+            session__routine_id=routine_id,
+            session__user=request.user
+        ).select_related('exercise', 'session').order_by('session__date')
+
+        data = {}
+
+        for ws in sets:
+            ex_name = ws.exercise.name
+            date_str = ws.session.date.isoformat()
+
+            # Fórmula de Epley: Peso * (1 + Reps / 30)
+            epley = float(ws.weight) * (1.0 + (ws.reps / 30.0))
+
+            if ex_name not in data:
+                data[ex_name] = {}
+            if date_str not in data[ex_name]:
+                data[ex_name][date_str] = []
+
+            data[ex_name][date_str].append(epley)
+
+        result = []
+        for ex_name, dates in data.items():
+            for date_str, epleys in dates.items():
+                avg_epley = sum(epleys) / len(epleys)
+                result.append({
+                    'exercise_name': ex_name,
+                    'date': date_str,
+                    'performance': round(avg_epley, 2)
+                })
+
+        return Response(result)

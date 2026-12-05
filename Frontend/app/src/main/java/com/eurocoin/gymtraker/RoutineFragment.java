@@ -73,8 +73,9 @@ public class RoutineFragment extends Fragment {
         recycler.setLayoutManager(new LinearLayoutManager(requireContext()));
         recycler.setAdapter(adapter);
 
+        // CAMBIO: Ahora usa goBack()
         buttonBack.setOnClickListener(v ->
-                ((GymTracker) requireActivity()).showRoutineList());
+                ((GymTracker) requireActivity()).goBack());
 
         buttonAddExercise.setOnClickListener(v -> showAddExerciseDialog());
         buttonSaveRoutine.setOnClickListener(v -> attemptSave());
@@ -143,7 +144,8 @@ public class RoutineFragment extends Fragment {
                 saving = false;
                 if (!isAdded()) return;
                 Toast.makeText(requireContext(), getString(R.string.routine_saved, exercises.size()), Toast.LENGTH_SHORT).show();
-                ((GymTracker) requireActivity()).showRoutineList();
+                // CAMBIO: Vuelve a la pantalla anterior
+                ((GymTracker) requireActivity()).goBack();
             }
 
             @Override

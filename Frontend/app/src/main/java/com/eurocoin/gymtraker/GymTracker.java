@@ -40,13 +40,10 @@ public class GymTracker extends AppCompatActivity {
 
             @Override
             public void onNetworkError() {
-                // Si no hay red, entramos igual (modo offline)
                 showHome();
             }
         });
     }
-
-    // --- NAVEGACIÓN ---
 
     public void showLogin() {
         getSupportFragmentManager().beginTransaction()
@@ -61,7 +58,6 @@ public class GymTracker extends AppCompatActivity {
     }
 
     public void showRoutine() {
-        // Pantalla para CREAR una rutina nueva desde cero
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragmentContainer, new RoutineFragment())
                 .addToBackStack(null)
@@ -69,7 +65,6 @@ public class GymTracker extends AppCompatActivity {
     }
 
     public void showEditRoutine(RoutineDto routine) {
-        // Pantalla para EDITAR una rutina existente (con los datos ya cargados)
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragmentContainer, RoutineFragment.newInstanceForEdit(routine))
                 .addToBackStack(null)
@@ -88,5 +83,18 @@ public class GymTracker extends AppCompatActivity {
                 .replace(R.id.fragmentContainer, DoRoutineFragment.newInstance(routine))
                 .addToBackStack(null)
                 .commit();
+    }
+
+    public void showProgress(int routineId, String routineName) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragmentContainer, ProgressFragment.newInstance(routineId, routineName))
+                .addToBackStack(null)
+                .commit();
+    }
+
+    public void goBack() {
+        if (getSupportFragmentManager().getBackStackEntryCount() > 0) {
+            getSupportFragmentManager().popBackStack();
+        }
     }
 }

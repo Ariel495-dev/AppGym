@@ -8,6 +8,7 @@ import com.eurocoin.gymtraker.api.ApiClient;
 import com.eurocoin.gymtraker.api.ApiService;
 import com.eurocoin.gymtraker.api.CreateRoutineRequest;
 import com.eurocoin.gymtraker.api.CreateSessionRequest;
+import com.eurocoin.gymtraker.api.ProgressDto;
 import com.eurocoin.gymtraker.api.RoutineDto;
 import com.eurocoin.gymtraker.api.WorkoutSetHistoryDto;
 
@@ -36,6 +37,11 @@ public class RoutineRepository {
 
     public interface HistoryCallback {
         void onSuccess(List<WorkoutSetHistoryDto> history);
+        void onError();
+    }
+
+    public interface ProgressCallback {
+        void onSuccess(List<ProgressDto> progress);
         void onError();
     }
 
@@ -162,6 +168,23 @@ public class RoutineRepository {
             }
             @Override
             public void onFailure(@NonNull Call<List<WorkoutSetHistoryDto>> call, @NonNull Throwable t) {
+                callback.onError();
+            }
+        });
+    }
+
+    public void getProgress(int routineId, ProgressCallback callback) {
+        apiService.getRoutineProgress(bearer(), routineId).enqueue(new Callback<List<ProgressDto>>() {
+            @Override
+            public void onResponse(@NonNull Call<List<ProgressDto>> call, @NonNull Response<List<ProgressDto>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    callback.onSuccess(response.body());
+                } else {
+                    callback.onError();
+                }
+            }
+            @Override
+            public void onFailure(@NonNull Call<List<ProgressDto>> call, @NonNull Throwable t) {
                 callback.onError();
             }
         });

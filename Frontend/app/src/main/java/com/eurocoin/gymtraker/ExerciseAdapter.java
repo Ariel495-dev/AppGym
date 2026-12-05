@@ -25,12 +25,9 @@ public class ExerciseAdapter extends RecyclerView.Adapter<ExerciseAdapter.Exerci
     @NonNull
     @Override
     public ExerciseViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        // Usamos un layout con un TextView y un ImageButton para la X
+        // Usamos el layout personalizado que acabamos de crear
         View view = LayoutInflater.from(parent.getContext())
-                .inflate(android.R.layout.simple_list_item_1, parent, false);
-
-        // NOTA: Para que se vea bien necesitamos un layout personalizado,
-        // pero usaremos el del sistema y le añadiremos el botón programáticamente.
+                .inflate(R.layout.item_exercise, parent, false);
         return new ExerciseViewHolder(view);
     }
 
@@ -39,7 +36,6 @@ public class ExerciseAdapter extends RecyclerView.Adapter<ExerciseAdapter.Exerci
         Exercise exercise = exercises.get(position);
         holder.text.setText(exercise.getName());
 
-        // Configurar el botón de la X (lo hemos añadido en el ViewHolder)
         holder.deleteButton.setOnClickListener(v -> {
             new AlertDialog.Builder(v.getContext())
                     .setTitle("Eliminar ejercicio")
@@ -68,25 +64,9 @@ public class ExerciseAdapter extends RecyclerView.Adapter<ExerciseAdapter.Exerci
 
         ExerciseViewHolder(@NonNull View itemView) {
             super(itemView);
-            text = itemView.findViewById(android.R.id.text1);
-
-            // Como el layout simple_list_item_1 no tiene un botón,
-            // lo creamos y lo añadimos al contenedor (que es un LinearLayout en este layout).
-            android.widget.LinearLayout layout = (android.widget.LinearLayout) itemView;
-            layout.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-
-            // Aseguramos que el texto ocupe el espacio disponible
-            android.widget.LinearLayout.LayoutParams params = new android.widget.LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            text.setLayoutParams(params);
-
-            deleteButton = new ImageButton(itemView.getContext());
-            // Icono de "X" o "cerrar" del sistema
-            deleteButton.setImageResource(android.R.drawable.ic_menu_close_clear_cancel);
-            deleteButton.setBackgroundColor(android.graphics.Color.TRANSPARENT);
-
-            // Añadir el botón al layout
-            layout.addView(deleteButton);
+            // Buscamos los IDs del nuevo layout item_exercise.xml
+            text = itemView.findViewById(R.id.textExerciseName);
+            deleteButton = itemView.findViewById(R.id.buttonDeleteExercise);
         }
     }
 }

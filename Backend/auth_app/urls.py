@@ -11,6 +11,7 @@ urlpatterns = [
     path('routines/', views.RoutineListCreateView.as_view(), name='routine-list'),
     path('routines/<int:routine_id>/', views.RoutineDetailView.as_view(), name='routine-detail'),
     path('routines/<int:routine_id>/history/', views.RoutineHistoryView.as_view(), name='routine-history'),
+    path('routines/<int:routine_id>/progress/', views.RoutineProgressView.as_view(), name='routine-progress'),
 
     path('sessions/', views.WorkoutSessionListView.as_view(), name='session-list'),
     path('sessions/create/', views.WorkoutSessionCreateView.as_view(), name='session-create'),

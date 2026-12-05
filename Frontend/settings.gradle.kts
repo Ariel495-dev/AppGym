@@ -16,9 +16,9 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven { url = uri("https://jitpack.io") } // <--- NUEVA
     }
 }
 
 rootProject.name = "GymTraker"
 include(":app")
- 

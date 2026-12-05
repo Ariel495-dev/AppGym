@@ -48,6 +48,10 @@ public interface ApiService {
     Call<List<WorkoutSetHistoryDto>> getRoutineHistory(@Header("Authorization") String authorization,
                                                        @Path("id") int routineId);
 
+    @GET("routines/{id}/progress/")
+    Call<List<ProgressDto>> getRoutineProgress(@Header("Authorization") String authorization,
+                                               @Path("id") int routineId);
+
     @POST("sessions/create/")
     Call<Void> createSession(@Header("Authorization") String authorization,
                              @Body CreateSessionRequest request);
