@@ -1,10 +1,7 @@
-from django.urls import path
-
-from . import views
+from django.contrib import admin
+from django.urls import include, path
 
 urlpatterns = [
-    path('register/', views.RegisterView.as_view(), name='register'),
-    path('login/', views.LoginView.as_view(), name='login'),
-    path('verify/', views.VerifyTokenView.as_view(), name='verify'),
-    path('logout/', views.LogoutView.as_view(), name='logout'),
+    path('admin/', admin.site.urls),
+    path('api/auth/', include('auth_app.urls')),
 ]
