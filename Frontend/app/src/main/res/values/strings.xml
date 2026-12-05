@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">GymTraker</string>
+
+    <string name="login_title">Iniciar sesión</string>
+    <string name="hint_username">Usuario</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="button_login">Login</string>
+    <string name="login_error">El usuario o la contraseña son incorrectos, intente de nuevo</string>
+    <string name="login_network_error">No se pudo conectar con el servidor, inténtelo de nuevo más tarde</string>
+
+    <string name="home_welcome">Bienvenido, %1$s</string>
+    <string name="button_logout">Logout</string>
 </resources>
