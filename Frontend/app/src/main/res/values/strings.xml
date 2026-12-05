@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">GymTraker</string>
 
+    <!-- LOGIN Y REGISTRO -->
     <string name="login_title">Iniciar sesión</string>
     <string name="hint_username">Usuario</string>
     <string name="hint_password">Contraseña</string>
@@ -14,13 +15,52 @@
     <string name="register_error_taken">Ese nombre de usuario ya existe</string>
     <string name="register_error">No se pudo crear la cuenta, inténtelo de nuevo</string>
 
+    <!-- HOME -->
     <string name="home_welcome">Bienvenido, %1$s</string>
     <string name="button_logout">Logout</string>
 
+    <!-- ELIMINAR CUENTA -->
     <string name="button_delete_account">Eliminar cuenta</string>
     <string name="delete_confirm_title">Eliminar cuenta</string>
     <string name="delete_confirm_message">¿Estás seguro? Se borrarán todos tus datos y no se puede deshacer.</string>
     <string name="delete_success">Cuenta eliminada</string>
     <string name="delete_error">No se pudo eliminar la cuenta</string>
     <string name="cancel">Cancelar</string>
+
+    <!-- CREAR / EDITAR RUTINA -->
+    <string name="button_add_routine">Añadir rutina</string>
+    <string name="button_view_routines">Ver rutinas</string>
+    <string name="button_back">Volver</string>
+    <string name="button_add_exercise">Añadir ejercicio</string>
+    <string name="button_save_routine">Guardar rutina</string>
+    <string name="dialog_add_exercise_title">Nuevo ejercicio</string>
+    <string name="dialog_save_routine_title">Nombre de la rutina</string>
+    <string name="dialog_add">Añadir</string>
+    <string name="hint_exercise_name">Nombre del ejercicio</string>
+    <string name="hint_routine_name">Nombre de la rutina</string>
+    <string name="exercise_name_empty">El nombre no puede estar vacío</string>
+    <string name="routine_name_empty">El nombre de la rutina no puede estar vacío</string>
+    <string name="routine_empty_error">Añade al menos un ejercicio</string>
+    <string name="routine_saved">Rutina guardada con %1$d ejercicios</string>
+    <string name="routine_save_error">No se pudo guardar la rutina</string>
+
+    <!-- LISTA DE RUTINAS -->
+    <string name="routines_empty">Aún no tienes rutinas creadas</string>
+    <string name="routines_load_error">No se pudieron cargar las rutinas</string>
+    <string name="button_do_routine">Hacer esta rutina</string>
+
+    <!-- HACER RUTINA (SESIÓN) -->
+    <string name="date_label">Fecha: %1$s</string>
+    <string name="button_pick_date">Cambiar fecha</string>
+    <string name="sets_count">Series añadidas: %1$d</string>
+    <string name="button_add_set">Añadir serie</string>
+    <string name="button_view_history">Ver historial de esta rutina</string>
+    <string name="button_save_info">Guardar info</string>
+    <string name="dialog_choose_exercise">Elige ejercicio</string>
+    <string name="hint_weight">Peso (kg)</string>
+    <string name="hint_reps">Repeticiones</string>
+    <string name="invalid_set">Peso y repeticiones no pueden estar vacíos</string>
+    <string name="session_empty">Añade al menos una serie</string>
+    <string name="session_saved">Sesión guardada correctamente</string>
+    <string name="session_save_error">No se pudo guardar la sesión</string>
 </resources>

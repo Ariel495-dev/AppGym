@@ -26,10 +26,18 @@ public class HomeFragment extends Fragment {
         authRepository = new AuthRepository(requireContext());
 
         TextView textWelcome = view.findViewById(R.id.textWelcome);
+        Button buttonAddRoutine = view.findViewById(R.id.buttonAddRoutine);
+        Button buttonViewRoutines = view.findViewById(R.id.buttonViewRoutines);
         Button buttonLogout = view.findViewById(R.id.buttonLogout);
         Button buttonDelete = view.findViewById(R.id.buttonDeleteAccount);
 
         textWelcome.setText(getString(R.string.home_welcome, authRepository.getUsername()));
+
+        buttonAddRoutine.setOnClickListener(v ->
+                ((GymTracker) requireActivity()).showRoutine());
+
+        buttonViewRoutines.setOnClickListener(v ->
+                ((GymTracker) requireActivity()).showRoutineList());
 
         buttonLogout.setOnClickListener(v -> {
             authRepository.logout();

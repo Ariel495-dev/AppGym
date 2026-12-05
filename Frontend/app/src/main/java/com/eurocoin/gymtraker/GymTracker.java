@@ -4,6 +4,8 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.eurocoin.gymtraker.api.RoutineDto;
+
 public class GymTracker extends AppCompatActivity {
 
     private AuthRepository authRepository;
@@ -38,13 +40,13 @@ public class GymTracker extends AppCompatActivity {
 
             @Override
             public void onNetworkError() {
-                // Sin red: mantenemos la sesión local y entramos en modo offline.
-                // Si el token estuviera revocado, fallará al hacer peticiones y
-                // podrás expulsar al usuario entonces.
+                // Si no hay red, entramos igual (modo offline)
                 showHome();
             }
         });
     }
+
+    // --- NAVEGACIÓN ---
 
     public void showLogin() {
         getSupportFragmentManager().beginTransaction()
@@ -55,6 +57,36 @@ public class GymTracker extends AppCompatActivity {
     public void showHome() {
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragmentContainer, new HomeFragment())
+                .commit();
+    }
+
+    public void showRoutine() {
+        // Pantalla para CREAR una rutina nueva desde cero
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragmentContainer, new RoutineFragment())
+                .addToBackStack(null)
+                .commit();
+    }
+
+    public void showEditRoutine(RoutineDto routine) {
+        // Pantalla para EDITAR una rutina existente (con los datos ya cargados)
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragmentContainer, RoutineFragment.newInstanceForEdit(routine))
+                .addToBackStack(null)
+                .commit();
+    }
+
+    public void showRoutineList() {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragmentContainer, new RoutineListFragment())
+                .addToBackStack(null)
+                .commit();
+    }
+
+    public void showDoRoutine(RoutineDto routine) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragmentContainer, DoRoutineFragment.newInstance(routine))
+                .addToBackStack(null)
                 .commit();
     }
 }

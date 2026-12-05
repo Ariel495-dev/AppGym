@@ -13,10 +13,24 @@
         android:textSize="20sp" />
 
     <Button
-        android:id="@+id/buttonLogout"
+        android:id="@+id/buttonAddRoutine"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
+        android:text="@string/button_add_routine" />
+
+    <Button
+        android:id="@+id/buttonViewRoutines"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/button_view_routines" />
+
+    <Button
+        android:id="@+id/buttonLogout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:text="@string/button_logout" />
 
     <Button

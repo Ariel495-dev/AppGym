@@ -1,5 +1,4 @@
 from django.urls import path
-
 from . import views
 
 urlpatterns = [
@@ -8,4 +7,11 @@ urlpatterns = [
     path('verify/', views.VerifyTokenView.as_view(), name='verify'),
     path('logout/', views.LogoutView.as_view(), name='logout'),
     path('delete/', views.DeleteAccountView.as_view(), name='delete-account'),
+
+    path('routines/', views.RoutineListCreateView.as_view(), name='routine-list'),
+    path('routines/<int:routine_id>/', views.RoutineDetailView.as_view(), name='routine-detail'),
+    path('routines/<int:routine_id>/history/', views.RoutineHistoryView.as_view(), name='routine-history'),
+
+    path('sessions/', views.WorkoutSessionListView.as_view(), name='session-list'),
+    path('sessions/create/', views.WorkoutSessionCreateView.as_view(), name='session-create'),
 ]
