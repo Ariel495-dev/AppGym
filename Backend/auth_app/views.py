@@ -72,3 +72,16 @@ class LogoutView(APIView):
     def post(self, request):
         request.auth.delete()
         return Response({'success': True, 'message': 'Sesión cerrada'})
+
+
+class DeleteAccountView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request):
+        user = request.user
+        Token.objects.filter(user=user).delete()
+        user.delete()
+        return Response({
+            'success': True,
+            'message': 'Cuenta eliminada',
+        })

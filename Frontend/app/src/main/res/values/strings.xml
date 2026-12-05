@@ -4,10 +4,23 @@
     <string name="login_title">Iniciar sesión</string>
     <string name="hint_username">Usuario</string>
     <string name="hint_password">Contraseña</string>
+    <string name="hint_password_confirm">Repite la contraseña</string>
     <string name="button_login">Login</string>
     <string name="login_error">El usuario o la contraseña son incorrectos, intente de nuevo</string>
     <string name="login_network_error">No se pudo conectar con el servidor, inténtelo de nuevo más tarde</string>
 
+    <string name="button_register">Registrarse</string>
+    <string name="register_success">Cuenta creada correctamente</string>
+    <string name="register_error_taken">Ese nombre de usuario ya existe</string>
+    <string name="register_error">No se pudo crear la cuenta, inténtelo de nuevo</string>
+
     <string name="home_welcome">Bienvenido, %1$s</string>
     <string name="button_logout">Logout</string>
+
+    <string name="button_delete_account">Eliminar cuenta</string>
+    <string name="delete_confirm_title">Eliminar cuenta</string>
+    <string name="delete_confirm_message">¿Estás seguro? Se borrarán todos tus datos y no se puede deshacer.</string>
+    <string name="delete_success">Cuenta eliminada</string>
+    <string name="delete_error">No se pudo eliminar la cuenta</string>
+    <string name="cancel">Cancelar</string>
 </resources>
